@@ -1,4 +1,5 @@
-﻿.git
+# Things the API image does not need
+.git
 .github
 .dvc
 .pytest_cache
@@ -15,3 +16,4 @@ reports
 predictions
 tests
 k8s
+Everything

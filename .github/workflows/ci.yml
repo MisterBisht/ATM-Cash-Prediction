@@ -1,0 +1,31 @@
+on:
+  push:
+  pull_request:
+
+name: CI
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Download the repository code
+      - uses: actions/checkout@v4
+
+      # 2. Install the same Python version as the Docker image
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      # 3. Install the pinned libraries
+      - name: Install requirements
+        run: pip install -r requirements.txt
+
+      # 4. Run all tests (they do not need the CSV files)
+      - name: Run pytest
+        run: pytest -v
+
+      # 5. Make sure the Docker image still builds
+      - name: Build Docker image
+        run: docker build -t mp107-api:1.0 .

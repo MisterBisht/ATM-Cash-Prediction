@@ -1,0 +1,46 @@
+# Deployment: keeps 2 copies (Pods) of our API running at all times.
+# If a Pod crashes or stops answering /health, Kubernetes replaces it.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mp107-api
+  labels:
+    app: mp107-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: mp107-api          # manage Pods that have this label...
+  template:
+    metadata:
+      labels:
+        app: mp107-api        # ...and give every new Pod this label
+    spec:
+      containers:
+        - name: mp107-api
+          image: mp107-api:1.0
+          imagePullPolicy: IfNotPresent   # use the locally built image
+          ports:
+            - containerPort: 8000
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          # Readiness: "can this Pod take traffic yet?" (checked early)
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          # Liveness: "is this Pod stuck? then restart it" (waits LONGER,
+          # so a Pod still loading the model is not killed by mistake)
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 20
+            periodSeconds: 10

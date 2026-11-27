@@ -1,0 +1,12 @@
+# Service: one fixed address for both Pods. Traffic to port 80 is
+# shared between the Pods (load balancing) and sent to their port 8000.
+apiVersion: v1
+kind: Service
+metadata:
+  name: mp107-svc
+spec:
+  selector:
+    app: mp107-api            # must match the Pod label in deployment.yaml
+  ports:
+    - port: 80
+      targetPort: 8000
