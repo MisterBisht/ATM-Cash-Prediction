@@ -1,5 +1,10 @@
-
+"""
+Data audit: checks train.csv for the 7 kinds of data problem.
+Run from the repo root:  python -m src.atm_prediction.data_audit
+"""
 import pandas as pd
+
+from src.atm_prediction.cleaning import TARGET_TYPO_THRESHOLD
 
 TRAIN = "data/raw/train.csv"
 LATER = "data/raw/later.csv"
@@ -80,10 +85,10 @@ for col in numeric_cols:
 
 print("\n========== 6. TARGET OUTLIERS ==========")
 print(train[target].describe())
-median = train[target].median()
-print("Values above 5x median:")
-print(train.loc[train[target] > 5 * median,
-                ["record_id", target]].to_string(index=False))
+# Sort the target and look at the biggest values: real values stop near
+# 1031, then there is a big empty gap, then a small group from 2415 up.
+print("The 15 biggest target values:")
+print(train[target].sort_values().tail(15).to_list())
 
 print("\n========== 7. CATEGORY VARIANTS ==========")
 for col in ["atm_type", "area"]:
@@ -108,7 +113,8 @@ for col in ["nearby_shops", "footfall_index"]:
 
 print("\n========== TARGET TYPO VERIFICATION ==========")
 
-outliers = train[train[target] > 5 * train[target].median()].copy()
+outliers = train[train[target] > TARGET_TYPO_THRESHOLD].copy()
+print("Rows above", TARGET_TYPO_THRESHOLD, "->", len(outliers), "target typos")
 
 outliers["value_divided_by_10"] = outliers[target] / 10
 
