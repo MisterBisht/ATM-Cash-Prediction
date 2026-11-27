@@ -1,15 +1,19 @@
-
 experiment:
   name: atm-cash-prediction
 
 data:
+  train_path: data/raw/train.csv
+  later_path: data/raw/later.csv
+  holdout_path: data/raw/holdout_features.csv
   target_column: withdrawal_thousand_rs
-  test_size: 0.2
+  test_size: 0.2          # last 20% of train.csv (by date) is used to compare the 3 configs
   random_state: 42
 
 
 model:
   type: random_forest
+  # The model file the API loads (always a copy of the current @champion)
+  serving_path: models/model.joblib
   configurations:
     - name: rf_100_depth10
       n_estimators: 100
@@ -29,3 +33,11 @@ model:
 tracking:
   uri: sqlite:///mlflow.db
   registered_model_name: atm-cash-prediction
+
+monitoring:
+  psi_bins: 10
+  later_train_fraction: 0.7      # v2 is trained on train.csv + first 70% of later.csv
+  min_improvement: 0.08          # promote v2 only if its MAE is at least 8% lower
+
+prediction:
+  output_path: predictions/holdout_predictions.csv

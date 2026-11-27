@@ -5,3 +5,9 @@ __pycache__/
 venv/
 env/
 .env
+
+# MLflow model files (the marking tool only reads mlflow.db)
+mlruns/
+
+# Original project zip contents (data must go through DVC, not git)
+Everything/

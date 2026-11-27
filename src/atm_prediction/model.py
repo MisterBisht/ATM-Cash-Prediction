@@ -1,4 +1,5 @@
-
+"""The model: which columns we use, how we split, and the sklearn pipeline."""
+import mlflow.sklearn
 import pandas as pd
 
 from sklearn.compose import ColumnTransformer
@@ -68,3 +69,14 @@ def build_pipeline(model_params, random_state=42):
     ])
 
     return pipeline
+
+
+def log_model(pipeline):
+    # Save the trained pipeline inside the current MLflow run.
+    # skops is MLflow's safe file format; it must be told the tree type is OK.
+    # Returns the model's URI, which we use to register it.
+    return mlflow.sklearn.log_model(
+        sk_model=pipeline,
+        name="model",
+        skops_trusted_types=["sklearn.tree._tree.Tree"]
+    ).model_uri
