@@ -1,0 +1,22 @@
+{
+  "psi": {
+    "nearby_shops": 5.1906,
+    "days_to_salary": 0.0311,
+    "footfall_index": 0.0614,
+    "distance_to_market_km": 0.0513,
+    "avg_ticket_rs": 0.0587,
+    "other_atms_1km": 0.0211
+  },
+  "most_drifted_feature": "nearby_shops",
+  "mae_by_group": {
+    "Highway": 93.99,
+    "Market": 120.05,
+    "Residential": 340.76
+  },
+  "worst_served_group": "Residential",
+  "mae_v1_on_check": 202.58,
+  "mae_v2_on_check": 99.6,
+  "improvement": 0.5084,
+  "decision": "promote",
+  "v2_version": 2
+}
