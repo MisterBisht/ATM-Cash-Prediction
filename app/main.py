@@ -16,7 +16,7 @@ from pathlib import Path
 import joblib
 import pandas as pd
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 # Re-use the SAME cleaning rules that were used for training,
 # so the API and the model always agree on category names.
@@ -78,6 +78,8 @@ app = FastAPI(
 
 # ---------- The request schema: bad input gets HTTP 422 automatically ----------
 class PredictionRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    
     # Client rule 1: more than 200 shops nearby is impossible
     nearby_shops: int = Field(..., ge=0, le=200)
     days_to_salary: int = Field(..., ge=0, le=31)

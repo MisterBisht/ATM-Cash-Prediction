@@ -78,3 +78,9 @@ def test_unknown_category_is_rejected(client):
     # A value the model has never seen must be rejected, not silently guessed
     response = client.post("/predict", json={**VALID_PAYLOAD, "area": "Airport"})
     assert response.status_code == 422
+
+
+def test_extra_field_rejected(client):
+    # Extra fields that are not part of the schema must be rejected -> 422
+    response = client.post("/predict", json={**VALID_PAYLOAD, "extra_field": "value"})
+    assert response.status_code == 422
